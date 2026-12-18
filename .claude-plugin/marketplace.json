@@ -10,9 +10,9 @@
   "plugins": [
     {
       "name": "job-tracker",
-      "source": "./",
+      "source": "./plugin",
       "description": "Logs, updates and reviews job applications in Obsidian and regenerates Tracker.md.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Jai Kushwaha"
       },

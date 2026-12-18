@@ -135,7 +135,7 @@ def build(jobs, today):
             flags.append(f"**Every submitted '{t}' application was rejected** ({len(ts)}). Rethink this track before sending more.")
 
     L = [f"# Job search tracker", "",
-         f"> Generated {today.isoformat()} from `Applications/` frontmatter by build_tracker.py. **Do not edit by hand.**", "",
+         f"> Generated {today.isoformat()} from `Applications/` frontmatter. **Do not edit by hand.**", "",
          "## Snapshot", "",
          "| Submitted | Live | Reached a human | Interviews | Offers | Rejected | Referral ratio | Sent this week |",
          "|---|---|---|---|---|---|---|---|",

@@ -30,13 +30,11 @@ New applications start from `references/application-template.md`.
 
 ## Regenerating the tracker
 
-Run the bundled script after *any* change to an application note, and whenever the user asks to update or refresh the tracker:
+Rebuild `Tracker.md` after *any* change to an application note, and whenever the user asks to update or refresh the tracker. Follow `references/tracker-spec.md` exactly: it defines every section, count and flag.
 
-```bash
-python3 "<this skill's folder>/scripts/build_tracker.py" "<path to Jobs folder>"
-```
-
-It needs only Python 3 (no packages). It writes `Tracker.md` into the Jobs folder and prints a one-line summary. Report that line, not the whole file. Add `--today YYYY-MM-DD` to pin the date.
+- Read the frontmatter of every note in `Applications/`, compute the numbers **in code** (never in your head), and overwrite `Tracker.md` in one write.
+- If the user has the standalone `build_tracker.py` from this plugin's GitHub repository on their computer, you may run it instead (`python3 build_tracker.py "<path to Jobs folder>"`); it implements the same spec.
+- Report a one-line summary (applications, submitted, live, interviews, overdue follow-ups, flags), not the whole file.
 
 ## Frontmatter schema: this is the contract
 
@@ -63,7 +61,7 @@ tags:
 ---
 ```
 
-- `type: application`: the script skips any note without this
+- `type: application`: the tracker skips any note without this
 - `status`: `saved` · `applied` · `recruiter-screen` · `hiring-manager` · `technical` · `final` · `offer` · `rejected` · `withdrawn`
 - `track`: any consistent label (`senior`, `working-student`, `contract`…). The tracker groups by it
 - `follow_up`: 7 business days after `applied`, unless research shows the company's process is faster. Then use that and note why
@@ -114,7 +112,7 @@ Interviews generated is the metric, not applications sent.
 | Interviews, no offers | Preparation and storytelling |
 | Final rounds, no offers | Negotiation and communication |
 
-The script flags three things automatically: zero interviews after 5+ submissions, a referral ratio under 30%, and any track where every submitted application was rejected. When a flag fires, explain what it means rather than restating it.
+The tracker flags three things automatically: zero interviews after 5+ submissions, a referral ratio under 30%, and any track where every submitted application was rejected. When a flag fires, explain what it means rather than restating it.
 
 **The strongest signal is match score versus outcome.** If high-match applications are rejected before any human contact, fit is not the variable being tested; something structural is (title mismatch, ATS filtering, work authorisation, overqualification). Say so plainly. More applications will not fix a structural filter.
 

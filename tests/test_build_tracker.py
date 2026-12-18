@@ -9,7 +9,7 @@ import unittest
 from contextlib import redirect_stdout
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "skills", "job-tracker", "scripts"))
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import build_tracker as bt  # noqa: E402
 
 TODAY = dt.date(2026, 12, 18)

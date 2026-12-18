@@ -4,7 +4,7 @@
 
 <p align="center"><b>Logs, updates and reviews job applications in Obsidian and regenerates Tracker.md.</b></p>
 
-<p align="center">A plugin for Claude and Claude Code · v1.0.0 · MIT · <a href="TEST_REPORT.md">tested 2026-12-18</a></p>
+<p align="center">A plugin for Claude and Claude Code · v1.0.1 · MIT · <a href="TEST_REPORT.md">tested 2026-12-18</a></p>
 
 ## What it does
 
@@ -42,8 +42,8 @@ Ask in plain language, for example:
 ## Requirements
 
 - An Obsidian vault with a Jobs/Applications/ folder connected to the session (the skill offers to create the structure)
-- Python 3 (no packages) for the bundled scripts/build_tracker.py
 - Web fetch for postings and company research
+- Optional: Python 3 to run tools/build_tracker.py yourself
 
 ## Install
 
@@ -61,10 +61,10 @@ On Team and Enterprise plans, uploading depends on your organization's settings;
 On older versions: `/plugin marketplace add jaikushwaha7/job-tracker`, then `/plugin install job-tracker@job-tracker`.
 
 
-## Run the tracker script yourself
+## Run the tracker without Claude
 
 ```bash
-python3 skills/job-tracker/scripts/build_tracker.py "/path/to/Vault/Jobs"
+python3 tools/build_tracker.py "/path/to/Vault/Jobs"
 python3 -m unittest discover -s tests      # 9 tests against sample data
 ```
 
@@ -72,9 +72,10 @@ python3 -m unittest discover -s tests      # 9 tests against sample data
 
 | Path | Purpose |
 |---|---|
-| `.claude-plugin/plugin.json` | Plugin manifest |
+| `plugin/` | The plugin: `.claude-plugin/plugin.json`, `skills/job-tracker/` (`SKILL.md` and its references), README, license, icon. This is the folder submitted to the Claude directory |
 | `.claude-plugin/marketplace.json` | Lets Claude Code install it straight from this repo |
-| `skills/job-tracker/` | The skill (`SKILL.md` and its references, scripts) |
+| `tools/build_tracker.py` | Standalone tracker script (same spec as the skill) |
+
 | `assets/icon.*` | Icon |
 | `docs/documentation.html` | Documentation page |
 | `dist/` | Ready-to-upload packages |
