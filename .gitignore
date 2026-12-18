@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# Never commit your filled-in profile
+Candidate Profile.md
+Tracker.md

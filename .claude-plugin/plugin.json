@@ -1,0 +1,19 @@
+{
+  "name": "job-tracker",
+  "version": "1.0.0",
+  "description": "Logs, updates and reviews job applications in Obsidian and regenerates Tracker.md.",
+  "author": {
+    "name": "Jai Kushwaha",
+    "url": "https://github.com/jaikushwaha7"
+  },
+  "homepage": "https://github.com/jaikushwaha7/job-tracker",
+  "repository": "https://github.com/jaikushwaha7/job-tracker",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "tracker",
+    "obsidian",
+    "pipeline",
+    "career"
+  ]
+}
